@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provisional tax</title>
+<meta name="description" content="The February 2027 provisional tax payment for a South African person, the basic amount, and the underestimation penalty.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f3ee; color: #1c1917; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+  .wrap { max-width: 40rem; margin: 0 auto; padding: 28px 16px 64px; }
+  .banner { font-size: .85rem; color: #57534e; margin: 0 0 16px; }
+  .card { background: #fff; border: 1px solid #e7e5e4; border-radius: 12px; overflow: hidden; }
+  .head { background: #1c1917; color: #fff; padding: 18px 20px; }
+  .head h1 { margin: 0; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; }
+  .head p { margin: 4px 0 0; font-size: .85rem; color: #d6d3d1; }
+  .body { padding: 20px; display: grid; gap: 14px; }
+  .sec { margin: 4px 0 0; font-size: .78rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: #78716c; }
+  label { display: block; font-size: .82rem; font-weight: 650; margin: 0 0 6px; }
+  input[type="number"], select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 16px; background: #fff; color: #1c1917; }
+  input:focus, select:focus { outline: none; border-color: #9a3412; box-shadow: 0 0 0 3px rgba(154,52,18,.15); }
+  .hint, .fine { font-size: .78rem; color: #57534e; margin: 8px 0 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choice button { min-height: 44px; padding: 8px 12px; border: 1px solid #d6d3d1; border-radius: 8px; background: #fff; color: #1c1917; font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .choice button[aria-pressed="true"] { background: #1c1917; color: #fff; border-color: #1c1917; }
+  .below { padding: 0 20px 20px; }
+  .hero { margin: 0 0 8px; }
+  .hero b { display: block; font-size: 1.7rem; line-height: 1.2; color: #9a3412; font-weight: 700; overflow-wrap: anywhere; }
+  .when { margin: 0 0 8px; overflow-wrap: anywhere; }
+  .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid #f5f5f4; }
+  .row span { color: #57534e; }
+  .err { color: #9f1239; font-weight: 650; margin: 0; }
+  .note { font-size: .78rem; color: #57534e; margin: 16px 0 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="banner">2027 tax year, 1 March 2026 to 28 February 2027. A person, not a company or a trust. Not a SARS assessment.</p>
+<div class="card">
+  <div class="head">
+    <h1>Provisional tax</h1>
+    <p>What to pay by Friday 26 February 2027, the basic amount, and the penalty if the estimate is short.</p>
+  </div>
+  <form class="body" id="f" autocomplete="off">
+    <p class="sec">Who</p>
+    <div>
+      <label id="age-label">Age on 28 February 2027</label>
+      <div class="choice" role="group" aria-labelledby="age-label" id="age">
+        <button type="button" data-value="under" aria-pressed="true">Under 65</button>
+        <button type="button" data-value="65" aria-pressed="false">65 to 74</button>
+        <button type="button" data-value="75" aria-pressed="false">75 or older</button>
+      </div>
+    </div>
+    <div>
+      <label id="biz-label">Business or freelance income</label>
+      <div class="choice" role="group" aria-labelledby="biz-label" id="business">
+        <button type="button" data-value="yes" aria-pressed="true">Yes</button>
+        <button type="button" data-value="no" aria-pressed="false">No</button>
+      </div>
+      <p class="hint">A business keeps you in provisional tax. Salary from an employer that deducts employees' tax does not, on its own.</p>
+    </div>
+    <div id="bucket-wrap" hidden>
+      <label for="bucket">Taxable interest, foreign dividends, rent, and pay with no employees' tax</label>
+      <input id="bucket" type="number" min="0" max="50000000" step="0.01" value="0" inputmode="decimal">
+      <p class="hint">Without a business, R30 000 or less of this, or taxable income at or under the threshold, means no IRP6. Interest up to R23 800, or R34 500 from age 65, is exempt, so it is not in here.</p>
+    </div>
+
+    <p class="sec">February return</p>
+    <div>
+      <label for="february">Taxable income on the February estimate</label>
+      <input id="february" type="number" min="0" max="50000000" step="0.01" value="400000" inputmode="decimal">
+      <p class="hint">The full year, as you will put it on the second IRP6. Leave out a retirement lump sum, a withdrawal lump sum, and a severance benefit.</p>
+    </div>
+    <div class="pair">
+      <div>
+        <label for="medical">Medical tax credits</label>
+        <input id="medical" type="number" min="0" max="50000000" step="0.01" value="0" inputmode="decimal">
+      </div>
+      <div>
+        <label for="foreign2">Foreign tax credit</label>
+        <input id="foreign2" type="number" min="0" max="50000000" step="0.01" value="0" inputmode="decimal">
+      </div>
+    </div>
+    <p class="hint">Medical credits are the scheme credit plus the extra medical credit for the year. The foreign figure is only the section 6quat credit that is allowed, for the whole year.</p>
+    <div>
+      <label for="paye2">Employees' tax for the year</label>
+      <input id="paye2" type="number" min="0" max="50000000" step="0.01" value="0" inputmode="decimal">
+      <p class="hint">The IRP5 employees' tax from March to February. Not UIF, and not the skills levy.</p>
+    </div>
+
+    <p class="sec">August return</p>
+    <div>
+      <label for="august">Taxable income on the August estimate</label>
+      <input id="august" type="number" min="0" max="50000000" step="0.01" value="400000" inputmode="decimal">
+    </div>
+    <div class="pair">
+      <div>
+        <label for="paye1">Employees' tax to August</label>
+        <input id="paye1" type="number" min="0" max="50000000" step="0.01" value="0" inputmode="decimal">
+      </div>
+      <div>
+        <label for="foreign1">Foreign tax credit to August</label>
+        <input id="foreign1" type="number" min="0" max="50000000" step="0.01" value="0" inputmode="decimal">
+      </div>
+    </div>
+    <div>
+      <label for="paid">August provisional tax you paid</label>
+      <input id="paid" type="number" min="0" max="50000000" step="0.01" value="" inputmode="decimal" placeholder="Blank uses the calculated amount">
+      <p class="hint">Leave this blank to use the August amount these figures would have asked for.</p>
+    </div>
+
+    <p class="sec">Basic amount</p>
+    <div>
+      <label for="assessed">Taxable income on the last assessment</label>
+      <input id="assessed" type="number" min="0" max="50000000" step="0.01" value="360000" inputmode="decimal">
+      <p class="hint">The latest assessment SARS issued at least 14 days before you submit. Keep the capital gain and the lump sums in this figure.</p>
+    </div>
+    <div class="pair">
+      <div>
+        <label for="gain">Taxable capital gain in it</label>
+        <input id="gain" type="number" min="0" max="50000000" step="0.01" value="0" inputmode="decimal">
+      </div>
+      <div>
+        <label for="lump">Lump sums and severance in it</label>
+        <input id="lump" type="number" min="0" max="50000000" step="0.01" value="0" inputmode="decimal">
+      </div>
+    </div>
+    <p class="hint">Also leave out any other paragraph (d) amount that was in that taxable income, apart from a severance benefit already in the lump-sum box.</p>
+    <div>
+      <label for="year">That year ended</label>
+      <select id="year">
+        <option value="2026-02-28" selected>28 February 2026</option>
+        <option value="2025-02-28">28 February 2025</option>
+        <option value="2024-02-29">29 February 2024</option>
+        <option value="2023-02-28">28 February 2023</option>
+        <option value="2022-02-28">28 February 2022</option>
+        <option value="2021-02-28">28 February 2021</option>
+        <option value="2020-02-29">29 February 2020</option>
+        <option value="2019-02-28">28 February 2019</option>
+      </select>
+      <p class="hint">If that assessment is older than 2019, choose 2019. For this February the 8% is still added once.</p>
+    </div>
+
+    <p class="sec">If you already know the year</p>
+    <div>
+      <label for="actual">Actual taxable income</label>
+      <input id="actual" type="number" min="0" max="50000000" step="0.01" value="" inputmode="decimal" placeholder="Optional">
+      <p class="hint">Leave blank for now. Filled in, this works out the underestimation penalty and the September top-up. Same exclusions as the estimate.</p>
+    </div>
+  </form>
+  <div class="below">
+    <div id="out" aria-live="polite"></div>
+  </div>
+</div>
+<script src="calc.js"></script>
+<script>
+(function () {
+  var A = window.Provisional;
+  var out = document.getElementById("out");
+  var form = document.getElementById("f");
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function parseDecimal(raw) {
+    var t = String(raw).trim().replace(/\s/g, "").replace(",", ".");
+    if (t === "") return { empty: true };
+    if (!/^\d+(\.\d+)?$/.test(t)) return { bad: true };
+    var bits = t.split(".");
+    if (bits[1] && bits[1].length > 2) return { bad: true };
+    var frac = bits[1] || "";
+    while (frac.length < 2) frac += "0";
+    var n = Number(bits[0] + frac);
+    if (!Number.isSafeInteger(n)) return { bad: true };
+    return { n: n };
+  }
+
+  function pressed(id) {
+    var on = document.querySelector("#" + id + " button[aria-pressed='true']");
+    return on ? on.getAttribute("data-value") : "";
+  }
+
+  function row(name, value) {
+    return '<div class="row"><span>' + esc(name) + '</span><b>' + esc(value) + '</b></div>';
+  }
+
+  function show(html, data) {
+    out.innerHTML = html;
+    ["ok", "pay", "basic", "penalty", "provisional", "uplift"].forEach(function (key) {
+      if (data && data[key] !== undefined && data[key] !== null) out.dataset[key] = String(data[key]);
+      else delete out.dataset[key];
+    });
+  }
+
+  function render() {
+    var business = pressed("business") === "yes";
+    document.getElementById("bucket-wrap").hidden = business;
+    var february = parseDecimal(document.getElementById("february").value);
+    var august = parseDecimal(document.getElementById("august").value);
+    var medical = parseDecimal(document.getElementById("medical").value);
+    var foreign1 = parseDecimal(document.getElementById("foreign1").value);
+    var foreign2 = parseDecimal(document.getElementById("foreign2").value);
+    var paye1 = parseDecimal(document.getElementById("paye1").value);
+    var paye2 = parseDecimal(document.getElementById("paye2").value);
+    var paid = parseDecimal(document.getElementById("paid").value);
+    var assessed = parseDecimal(document.getElementById("assessed").value);
+    var gain = parseDecimal(document.getElementById("gain").value);
+    var lump = parseDecimal(document.getElementById("lump").value);
+    var bucket = parseDecimal(document.getElementById("bucket").value);
+    var actual = parseDecimal(document.getElementById("actual").value);
+    var required = [february, august, medical, foreign1, foreign2, paye1, paye2, assessed, gain, lump];
+    if (!business) required.push(bucket);
+    if (required.some(function (item) { return item.empty; })) {
+      show('<p class="err">Fill in the estimates, the credits, the employees\' tax, and the assessment. Use zero where there is none.</p>', { ok: "no" });
+      return;
+    }
+    var fields = required.concat([paid, actual]);
+    if (fields.some(function (item) { return item.bad; })) {
+      show('<p class="err">Use numbers only. Rands take at most two decimals.</p>', { ok: "no" });
+      return;
+    }
+    var result = A.quote({
+      age: pressed("age"),
+      business: business,
+      bucketCents: business ? 0 : bucket.n,
+      februaryCents: february.n,
+      augustCents: august.n,
+      medicalCents: medical.n,
+      foreignFirstCents: foreign1.n,
+      foreignYearCents: foreign2.n,
+      payeFirstCents: paye1.n,
+      payeYearCents: paye2.n,
+      augustPaidCents: paid.empty ? null : paid.n,
+      assessedCents: assessed.n,
+      gainCents: gain.n,
+      lumpCents: lump.n,
+      assessedYearEnd: document.getElementById("year").value,
+      actualCents: actual.empty ? null : actual.n
+    });
+    if (!result.ok) {
+      show('<p class="err">' + esc(result.reason) + '</p>', { ok: "no" });
+      return;
+    }
+    var hero;
+    if (!result.provisional && result.exclusion === "threshold") {
+      hero = "No IRP6 on these figures. Taxable income is not above the threshold.";
+    } else if (!result.provisional) {
+      hero = "No IRP6 on these figures. That other income is not above R30 000.";
+    } else if (result.februaryPayCents === 0) {
+      hero = "Nothing to pay by " + result.dueSecond + ". The return is still due.";
+    } else {
+      hero = "Pay " + A.formatRands(result.februaryPayCents) + " by " + result.dueSecond + ".";
+    }
+    var basicLine = "Basic amount " + A.formatRands(result.basicCents) + (result.basicUplift ? ", including the 8% increase." : ", no 8% increase.");
+    if (result.shortCents > 0) basicLine += " The February estimate is " + A.formatRands(result.shortCents) + " short of it.";
+    else basicLine += " The February estimate covers it.";
+    basicLine += " Covering it shelters an underestimation only when actual taxable income is R1 million or less.";
+    if (result.penalty) {
+      basicLine += result.penalty.applies
+        ? " The underestimation penalty is " + A.formatRands(result.penalty.cents) + "."
+        : " No underestimation penalty on these figures.";
+    }
+    var augustName = paid.empty ? "August amount on these figures" : "August amount you paid";
+    var topName = "Top-up by 30 September 2027";
+    var html = '<p class="hero"><b>' + esc(hero) + '</b></p>'
+      + '<p class="when">' + esc(basicLine) + '</p>'
+      + row("Tax for the year on the February estimate", A.formatRands(result.februaryTaxCents))
+      + row("Employees' tax for the year", A.formatRands(paye2.n))
+      + row("Foreign tax credit for the year", A.formatRands(foreign2.n))
+      + row(augustName, A.formatRands(result.augustUsedCents))
+      + row("February payment", A.formatRands(result.februaryPayCents))
+      + row("Basic amount", A.formatRands(result.basicCents))
+      + row(topName, A.formatRands(result.topUpCents));
+    if (result.penalty) html += row("Underestimation penalty", A.formatRands(result.penalty.cents));
+    html += '<p class="note">August is half the tax on that estimate after the age rebates and the medical credits, then employees\' tax and the foreign credit for those six months. February is the tax on that estimate after the same rebates and credits, then employees\' tax for the year, the foreign credit for the year, and the August amount paid. Nothing here is paid back before the assessment. The basic amount is the assessed taxable income without the taxable capital gain, the retirement and withdrawal lump sums, the severance, and any other paragraph (d) amount. It goes up by 8% once when the estimate falls after the same calendar day 18 months later. This page uses Friday 26 February 2027 as that day. The SARS guide also has an older example that adds 8% for every year. This page does not. The penalty is 20% of the gap between a reference tax and the employees\' tax plus provisional tax paid by the end of February, assuming this February amount is paid. The reference tax is after the age rebates and before the medical credits and the foreign credit. At R1 million or below, it applies only when the February estimate is under 90% of the actual income and under the basic amount, and the reference is the lesser of the tax on those two. Above R1 million it applies when the estimate is under 80% of the actual income, and the basic amount is not a shelter. A late-payment penalty under paragraph 27 comes off it. This page does not work that out, and it does not work out interest from 1 October 2027. The top-up uses the actual income if you entered it, otherwise the February estimate. The solar credit is not in this year. A company, a trust, and the tax on a lump sum are out of scope. A director of a private company, and a person SARS has told to pay, can be provisional anyway. Not advice. SARS is the last word.</p>';
+    show(html, {
+      ok: "yes",
+      pay: result.februaryPayCents,
+      basic: result.basicCents,
+      penalty: result.penalty ? result.penalty.cents : "",
+      provisional: result.provisional ? "yes" : "no",
+      uplift: result.basicUplift ? "yes" : "no"
+    });
+  }
+
+  document.querySelectorAll(".choice").forEach(function (group) {
+    group.addEventListener("click", function (event) {
+      var button = event.target.closest("button");
+      if (!button || !group.contains(button)) return;
+      group.querySelectorAll("button").forEach(function (other) {
+        other.setAttribute("aria-pressed", other === button ? "true" : "false");
+      });
+      render();
+    });
+  });
+  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>
